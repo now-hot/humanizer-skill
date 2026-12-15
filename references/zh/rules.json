@@ -1,0 +1,584 @@
+{
+  "schema_version": "1.0",
+  "meta": {
+    "name": "humanizer-rules-zh",
+    "revision": "2026-12-15",
+    "note": "单一事实源：规则只在这里改，references/zh/rules.md 由 scripts/build_rules.py 生成。",
+    "severity_levels": {
+      "high": "涉及事实、数量、归因、确定性或独立信息；改动后必须逐条回原文核对。",
+      "medium": "结构与模板化问题；有明确条件时改，拿不准保留。",
+      "low": "用词与排版偏好；可以不改。"
+    },
+    "locale_levels": {
+      "zh-only": "只适用于中文表达。",
+      "shared": "中英文皆可，按目标语言调整。",
+      "en-adapted": "源自英文规则，中文场景只取核心判断，不照搬形式。"
+    }
+  },
+  "families": [
+    {
+      "id": "A",
+      "name": "铺垫代替陈述"
+    },
+    {
+      "id": "B",
+      "name": "公式化节奏"
+    },
+    {
+      "id": "C",
+      "name": "拔高与借权威"
+    },
+    {
+      "id": "D",
+      "name": "公式化排版"
+    },
+    {
+      "id": "E",
+      "name": "聊天与草稿残留"
+    },
+    {
+      "id": "F",
+      "name": "中文表达的补充检查"
+    }
+  ],
+  "rules": [
+    {
+      "id": "A1",
+      "num": 1,
+      "family": "A",
+      "title": "不是 X，而是 Y",
+      "severity": "medium",
+      "locale": "shared",
+      "signal": [
+        "不是…而是…",
+        "不仅…更是…",
+        "不只是…还是…",
+        "并非…而是…"
+      ],
+      "condition": "删除只用于抬高语气的假对比。两部分都提供信息，或否定部分纠正真实误解时保留。",
+      "related": [
+        "C2"
+      ]
+    },
+    {
+      "id": "A2",
+      "num": 2,
+      "family": "A",
+      "title": "单句收尾与戏剧性碎片",
+      "severity": "medium",
+      "locale": "shared",
+      "signal": [
+        "单句成段连排",
+        "无新信息的短句收尾",
+        "短句重复同一意思"
+      ],
+      "condition": "合并重复同一意思的碎片，删除不增加内容的收尾。短句承载新事实或作者有意强调时保留。",
+      "related": [
+        "F6"
+      ]
+    },
+    {
+      "id": "A3",
+      "num": 3,
+      "family": "A",
+      "title": "格言与伪深度",
+      "severity": "medium",
+      "locale": "shared",
+      "signal": [
+        "抽象格言",
+        "伪深度比喻",
+        "把具体判断写成金句"
+      ],
+      "condition": "修辞没有增加意思时，回到原文已有的具体判断。比喻含义不清时，不替作者猜出新论点。",
+      "related": [
+        "C2"
+      ]
+    },
+    {
+      "id": "A4",
+      "num": 4,
+      "family": "A",
+      "title": "起跑式铺垫",
+      "severity": "medium",
+      "locale": "shared",
+      "signal": [
+        "接下来让我们…",
+        "下面我们来看看…",
+        "以下是你需要知道的",
+        "本文将…"
+      ],
+      "condition": "删除只预告下文的句子；不要拿新知识填补删掉的字数。",
+      "related": [
+        "E3",
+        "F5"
+      ]
+    },
+    {
+      "id": "A5",
+      "num": 5,
+      "family": "A",
+      "title": "与假想敌辩论",
+      "severity": "medium",
+      "locale": "shared",
+      "signal": [
+        "不要误会",
+        "我并不是在…",
+        "有人可能会说",
+        "这并不是危言耸听"
+      ],
+      "condition": "删除没有具体内容的自我辩护。真实反对意见、限制条件和读者确实会考虑的方案要保留。",
+      "related": [
+        "E2"
+      ]
+    },
+    {
+      "id": "B1",
+      "num": 6,
+      "family": "B",
+      "title": "强凑三段式",
+      "severity": "high",
+      "locale": "shared",
+      "signal": [
+        "三项并列",
+        "三段式排比",
+        "A、B 和 C 式凑数"
+      ],
+      "condition": "逐项检查是否提供独立信息。只有重复或空泛时才合并；不规定列举项数量，也不补造第四项。",
+      "related": [
+        "F4"
+      ]
+    },
+    {
+      "id": "B2",
+      "num": 7,
+      "family": "B",
+      "title": "句式开头复读",
+      "severity": "low",
+      "locale": "shared",
+      "signal": [
+        "连续句子同一主语开头",
+        "她…她…她…",
+        "重复主语拖沓"
+      ],
+      "condition": "连续句子因重复主语而拖沓时可以合并，保留各项动作和时间关系。有意的排比不强改。",
+      "related": []
+    },
+    {
+      "id": "B3",
+      "num": 8,
+      "family": "B",
+      "title": "破折号当万能连接",
+      "severity": "low",
+      "locale": "shared",
+      "signal": [
+        "——",
+        "破折号连用",
+        "用破折号制造悬念"
+      ],
+      "condition": "反复用破折号制造悬念，或掩盖分句关系时调整。承担解释、插入或转折功能的破折号可以保留。",
+      "related": [
+        "D3"
+      ]
+    },
+    {
+      "id": "B4",
+      "num": 9,
+      "family": "B",
+      "title": "限定词堆叠",
+      "severity": "high",
+      "locale": "shared",
+      "signal": [
+        "也许可能",
+        "或许大概",
+        "可能也许会",
+        "多重限定叠加"
+      ],
+      "condition": "可以压缩表达同一层不确定性的重复限定，保留证据强度、适用范围、法律提示和真实修正。",
+      "related": [
+        "E2"
+      ]
+    },
+    {
+      "id": "B5",
+      "num": 10,
+      "family": "B",
+      "title": "生造复合词与连接号",
+      "severity": "medium",
+      "locale": "zh-only",
+      "signal": [
+        "自造「A-B-C」标签",
+        "非标准连接号",
+        "生造一体化名词"
+      ],
+      "condition": "生造标签妨碍理解时换成其已有定义。保留固定术语和必要的英文连字符。",
+      "related": []
+    },
+    {
+      "id": "B6",
+      "num": 11,
+      "family": "B",
+      "title": "被动与缺主语",
+      "severity": "high",
+      "locale": "shared",
+      "signal": [
+        "被…后…被…",
+        "无施事被动",
+        "被字句"
+      ],
+      "condition": "施事者已知且改主动更清楚时调整。施事者未知、不重要或文体需要被动时保留；不补造“系统”“研究人员”等主语。",
+      "related": [
+        "F3"
+      ]
+    },
+    {
+      "id": "C1",
+      "num": 12,
+      "family": "C",
+      "title": "AI 高频词",
+      "severity": "low",
+      "locale": "zh-only",
+      "signal": [
+        "赋能",
+        "至关重要",
+        "深入探讨",
+        "无缝",
+        "闭环",
+        "助力",
+        "打造",
+        "全方位"
+      ],
+      "condition": "只有空泛、重复或用词不准时才改。正式词语和工程术语不因命中词表而删除。",
+      "related": [
+        "C2",
+        "C5"
+      ]
+    },
+    {
+      "id": "C2",
+      "num": 13,
+      "family": "C",
+      "title": "意义拔高",
+      "severity": "medium",
+      "locale": "shared",
+      "signal": [
+        "标志着…新时代",
+        "里程碑",
+        "具有深远意义",
+        "开启新篇章"
+      ],
+      "condition": "删除没有独立内容的套话。真实计划、困难、时间节点和作者明确表达的判断不能混在套话里一起删掉。",
+      "related": [
+        "A1",
+        "A3",
+        "C1",
+        "C4",
+        "C5"
+      ]
+    },
+    {
+      "id": "C3",
+      "num": 14,
+      "family": "C",
+      "title": "模糊关联",
+      "severity": "high",
+      "locale": "shared",
+      "signal": [
+        "有着密切联系",
+        "与…有关",
+        "具体来说…负责"
+      ],
+      "condition": "原文已写明角色或关系时直接表达；没有写明就保持其概括程度，不推断身份。",
+      "related": [
+        "C6"
+      ]
+    },
+    {
+      "id": "C4",
+      "num": 15,
+      "family": "C",
+      "title": "句尾补充式拔高",
+      "severity": "medium",
+      "locale": "shared",
+      "signal": [
+        "彰显了…",
+        "体现了…追求",
+        "充分说明了",
+        "奠定了坚实基础"
+      ],
+      "condition": "删除只重复赞美的尾巴，保留有实际信息的原因、目的和结果。不添加新的信源来使解释显得可信。",
+      "related": [
+        "C2",
+        "C5",
+        "F6"
+      ]
+    },
+    {
+      "id": "C5",
+      "num": 16,
+      "family": "C",
+      "title": "宣传语",
+      "severity": "medium",
+      "locale": "shared",
+      "signal": [
+        "堪称",
+        "梦想天堂",
+        "独具特色",
+        "不容错过",
+        "完美之选"
+      ],
+      "condition": "减少无内容的赞美，保留原文实际提供的特征。没有参数时不制造参数；主观评价保留为评价，不能变成测试结论。",
+      "related": [
+        "C1",
+        "C2",
+        "C4"
+      ]
+    },
+    {
+      "id": "C6",
+      "num": 17,
+      "family": "C",
+      "title": "借权威",
+      "severity": "high",
+      "locale": "shared",
+      "signal": [
+        "专家认为",
+        "业内普遍认为",
+        "有消息称",
+        "权威人士指出"
+      ],
+      "condition": "不把笼统归因替换成编造的机构、报告或日期。已有实名信源保留来源与主张；笼统归因保留其局限。",
+      "related": [
+        "C3"
+      ]
+    },
+    {
+      "id": "C7",
+      "num": 18,
+      "family": "C",
+      "title": "回避“是／有”",
+      "severity": "high",
+      "locale": "en-adapted",
+      "signal": [
+        "作为…设有",
+        "具备…功能",
+        "拥有…能力"
+      ],
+      "condition": "可以精简系动词表达，但保留数量、比较和范围。“超过”不等于“等于”，“可以提供”不等于“已提供”。",
+      "related": []
+    },
+    {
+      "id": "D1",
+      "num": 19,
+      "family": "D",
+      "title": "粗体当装饰",
+      "severity": "low",
+      "locale": "shared",
+      "signal": [
+        "**加粗术语**",
+        "**加粗短语**",
+        "整段多处加粗"
+      ],
+      "condition": "减少没有帮助的强调，保留跳读所需的重点。不设固定粗体数量，不因去掉排版而删掉括号解释、比较或列表项。",
+      "related": [
+        "D2"
+      ]
+    },
+    {
+      "id": "D2",
+      "num": 20,
+      "family": "D",
+      "title": "装饰性标题",
+      "severity": "low",
+      "locale": "en-adapted",
+      "signal": [
+        "🚀",
+        "✨",
+        "✅",
+        "装饰性箭头或分隔线"
+      ],
+      "condition": "表情符号、箭头和分隔线妨碍阅读时可调整。结构本身不是问题；文件标题与锚点按文件保护规则处理；英文标题大小写遵守目标格式。",
+      "related": [
+        "D1"
+      ]
+    },
+    {
+      "id": "D3",
+      "num": 21,
+      "family": "D",
+      "title": "引号与中文标点",
+      "severity": "low",
+      "locale": "zh-only",
+      "signal": [
+        "中文正文中的直引号",
+        "中英标点混用"
+      ],
+      "condition": "根据目标格式统一标点，不把中文正文改成英文标点。代码、原文引语和结构化数据遵守各自的保护要求。",
+      "related": [
+        "B3"
+      ]
+    },
+    {
+      "id": "E1",
+      "num": 22,
+      "family": "E",
+      "title": "客服腔",
+      "severity": "low",
+      "locale": "shared",
+      "signal": [
+        "好问题！",
+        "希望这对您有帮助！",
+        "如有需要请告诉我",
+        "当然可以！"
+      ],
+      "condition": "独立文章中删除无内容的问候、夸奖和提议，保留包在其中的实际信息。邮件、书信、客服回复里的礼貌用语可以有用途。",
+      "related": []
+    },
+    {
+      "id": "E2",
+      "num": 23,
+      "family": "E",
+      "title": "知识边界免责与猜测填充",
+      "severity": "high",
+      "locale": "shared",
+      "signal": [
+        "可用信息有限",
+        "现有资料未详细记载",
+        "截至…（作为时效说明时保留）"
+      ],
+      "condition": "去掉重复免责声明，不隐藏资料缺口，不把猜测变成事实。“截至某日”如果界定数据时效，应保留。",
+      "related": [
+        "A5",
+        "B4"
+      ]
+    },
+    {
+      "id": "E3",
+      "num": 24,
+      "family": "E",
+      "title": "首句复读标题",
+      "severity": "low",
+      "locale": "shared",
+      "signal": [
+        "本节介绍…。下面说明…",
+        "标题同义复述句"
+      ],
+      "condition": "只删除没有独立含义的复述句。标题之后的条件、定义和数据即使词语重复，也可能需要保留。",
+      "related": [
+        "A4"
+      ]
+    },
+    {
+      "id": "E4",
+      "num": 25,
+      "family": "E",
+      "title": "谈论上一稿",
+      "severity": "medium",
+      "locale": "shared",
+      "signal": [
+        "这一段是刚补充的",
+        "上一版改成了",
+        "前面已经调整为"
+      ],
+      "condition": "编辑过程不属于正文时删除。变更日志、发布说明、迁移指南需要保留前后差异；不推断新实现和复杂度。",
+      "related": []
+    },
+    {
+      "id": "F1",
+      "num": 26,
+      "family": "F",
+      "title": "层叠的“的”",
+      "severity": "medium",
+      "locale": "zh-only",
+      "signal": [
+        "的…的…的",
+        "长定语链"
+      ],
+      "condition": "长定语不易理解时调整结构，保留修饰关系，不按字数阈值机械删除。",
+      "related": []
+    },
+    {
+      "id": "F2",
+      "num": 27,
+      "family": "F",
+      "title": "“进行＋动词”",
+      "severity": "low",
+      "locale": "zh-only",
+      "signal": [
+        "进行测试",
+        "进行优化",
+        "进行配置调整",
+        "对…进行…"
+      ],
+      "condition": "表达冗长时可换直接动词，保留正在、完成、计划、次数、范围和结果。正式语境下“进行”可以自然存在。",
+      "related": []
+    },
+    {
+      "id": "F3",
+      "num": 28,
+      "family": "F",
+      "title": "被字句堆叠",
+      "severity": "high",
+      "locale": "zh-only",
+      "signal": [
+        "被…被…",
+        "被社区报告，被认为…"
+      ],
+      "condition": "与 B6 一起判断。改主动句时保持归因和确定程度，“被认为有关”不等于“导致”。",
+      "related": [
+        "B6"
+      ]
+    },
+    {
+      "id": "F4",
+      "num": 29,
+      "family": "F",
+      "title": "四字词排比",
+      "severity": "medium",
+      "locale": "zh-only",
+      "signal": [
+        "四字格堆叠",
+        "同义排比"
+      ],
+      "condition": "只处理空泛、同义堆叠或与文体不符的表达，不把汉语的四字节奏当成错误。没有数据时不补写指标。",
+      "related": [
+        "B1"
+      ]
+    },
+    {
+      "id": "F5",
+      "num": 30,
+      "family": "F",
+      "title": "“随着……的发展”式开头",
+      "severity": "medium",
+      "locale": "zh-only",
+      "signal": [
+        "随着…的发展",
+        "在…的时代背景下",
+        "在当今…"
+      ],
+      "condition": "仅当背景没有独立信息时压缩；变化趋势、时间背景和真实因果不能一并删掉。",
+      "related": [
+        "A4"
+      ]
+    },
+    {
+      "id": "F6",
+      "num": 31,
+      "family": "F",
+      "title": "套话收尾",
+      "severity": "low",
+      "locale": "zh-only",
+      "signal": [
+        "总而言之",
+        "让我们拭目以待",
+        "未来可期",
+        "期待更多可能"
+      ],
+      "condition": "删除不提供信息的祝愿或重复赞美，有实际内容的总结、情绪和行动计划可以保留。不替作者编造下一步。",
+      "related": [
+        "A2",
+        "C4"
+      ]
+    }
+  ]
+}

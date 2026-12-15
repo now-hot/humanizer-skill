@@ -1,0 +1,471 @@
+{
+  "schema_version": "1.0",
+  "meta": {
+    "name": "humanizer-en-rules",
+    "revision": "2026-12-15",
+    "note": "English rule set. No examples: each rule carries signals, condition, severity, and cross-references only.",
+    "severity_levels": {
+      "high": "Facts, quantities, attribution, certainty, distinct items. Recheck against the source after every edit.",
+      "medium": "Structure and tone problems. Edit when the condition clearly applies.",
+      "low": "Word-choice or formatting preference. Skipping is allowed."
+    },
+    "locale_levels": {
+      "en-only": "Applies to English prose only.",
+      "shared": "Concept also applies to Chinese; this file states the English form."
+    }
+  },
+  "families": [
+    {
+      "id": "G",
+      "name": "Content patterns"
+    },
+    {
+      "id": "H",
+      "name": "Language and grammar"
+    },
+    {
+      "id": "I",
+      "name": "Style and typography"
+    },
+    {
+      "id": "J",
+      "name": "Communication artifacts"
+    },
+    {
+      "id": "K",
+      "name": "Filler and hedging"
+    }
+  ],
+  "rules": [
+    {
+      "id": "G1",
+      "num": 1,
+      "family": "G",
+      "title": "Significance and legacy inflation",
+      "severity": "medium",
+      "locale": "shared",
+      "signal": [
+        "marks a pivotal moment",
+        "is a testament to",
+        "reflects broader",
+        "setting the stage for",
+        "evolving landscape",
+        "indelible mark"
+      ],
+      "condition": "Remove claims that an arbitrary detail represents a broader trend. Keep real dates, firsts, plans, and the author's explicit judgment.",
+      "related": [
+        "G4",
+        "G5",
+        "K3"
+      ]
+    },
+    {
+      "id": "G2",
+      "num": 2,
+      "family": "G",
+      "title": "Notability and media name-dropping",
+      "severity": "medium",
+      "locale": "en-only",
+      "signal": [
+        "cited in X, Y, and Z",
+        "active social media presence",
+        "written by a leading expert",
+        "local and national media"
+      ],
+      "condition": "Remove lists of outlets that add no context. Keep a named source when its actual claim is stated; do not invent a source.",
+      "related": [
+        "G5"
+      ]
+    },
+    {
+      "id": "G3",
+      "num": 3,
+      "family": "G",
+      "title": "Superficial -ing analyses",
+      "severity": "medium",
+      "locale": "shared",
+      "signal": [
+        "highlighting...",
+        "underscoring...",
+        "ensuring...",
+        "reflecting...",
+        "showcasing...",
+        "fostering..."
+      ],
+      "condition": "Cut the participle tail when it adds no fact. Keep it when it states a real cause, purpose, or consequence.",
+      "related": [
+        "G4"
+      ]
+    },
+    {
+      "id": "G4",
+      "num": 4,
+      "family": "G",
+      "title": "Promotional language",
+      "severity": "medium",
+      "locale": "shared",
+      "signal": [
+        "nestled within",
+        "breathtaking",
+        "must-visit",
+        "boasts a",
+        "vibrant",
+        "renowned",
+        "groundbreaking"
+      ],
+      "condition": "Reduce praise without content; keep the features the text actually provides. Keep subjective evaluation as evaluation, not as a test result.",
+      "related": [
+        "G1",
+        "G3",
+        "H1"
+      ]
+    },
+    {
+      "id": "G5",
+      "num": 5,
+      "family": "G",
+      "title": "Vague attribution and weasel words",
+      "severity": "high",
+      "locale": "shared",
+      "signal": [
+        "experts believe",
+        "industry reports",
+        "observers have cited",
+        "some critics argue",
+        "several sources"
+      ],
+      "condition": "Preserve the vagueness when the source is unnamed. Do not replace it with an invented institution, report, or date; prompt for a source instead.",
+      "related": [
+        "G1",
+        "G2"
+      ]
+    },
+    {
+      "id": "G6",
+      "num": 6,
+      "family": "G",
+      "title": "Formulaic challenges and outlook sections",
+      "severity": "medium",
+      "locale": "en-only",
+      "signal": [
+        "Despite its... faces several challenges",
+        "Despite these challenges",
+        "Challenges and Legacy",
+        "Future Outlook"
+      ],
+      "condition": "Remove boilerplate framing, but keep stated constraints, dated plans, and the author's stance. Do not invent a resolution.",
+      "related": []
+    },
+    {
+      "id": "H1",
+      "num": 7,
+      "family": "H",
+      "title": "Overused AI vocabulary",
+      "severity": "low",
+      "locale": "en-only",
+      "signal": [
+        "additionally",
+        "delve",
+        "tapestry",
+        "testament",
+        "pivotal",
+        "seamless",
+        "landscape",
+        "underscore",
+        "intricate",
+        "garner"
+      ],
+      "condition": "Change only when the word is vague, repeated, or inaccurate. Technical terms and formal register are not errors.",
+      "related": [
+        "G4"
+      ]
+    },
+    {
+      "id": "H2",
+      "num": 8,
+      "family": "H",
+      "title": "Copula avoidance",
+      "severity": "medium",
+      "locale": "shared",
+      "signal": [
+        "serves as",
+        "stands as",
+        "boasts",
+        "features",
+        "represents a"
+      ],
+      "condition": "Replace with a plain copula only when quantity, comparison, and scope stay unchanged. 'More than' is not 'equal to'; 'can provide' is not 'provides'.",
+      "related": []
+    },
+    {
+      "id": "H3",
+      "num": 9,
+      "family": "H",
+      "title": "Negative parallelism",
+      "severity": "medium",
+      "locale": "shared",
+      "signal": [
+        "It's not just... it's...",
+        "Not only... but also...",
+        "not merely... but..."
+      ],
+      "condition": "Delete when both halves add no information. Keep the construction when the negative corrects a real misconception or both parts carry facts.",
+      "related": [
+        "H4"
+      ]
+    },
+    {
+      "id": "H4",
+      "num": 10,
+      "family": "H",
+      "title": "Rule of three overuse",
+      "severity": "high",
+      "locale": "shared",
+      "signal": [
+        "three coordinated items",
+        "A, B, and C",
+        "innovation, inspiration, and insight"
+      ],
+      "condition": "Merge only when items are redundant or empty. Never delete distinct items or add a fourth to balance the list.",
+      "related": [
+        "H3",
+        "H5"
+      ]
+    },
+    {
+      "id": "H5",
+      "num": 11,
+      "family": "H",
+      "title": "Elegant variation / synonym cycling",
+      "severity": "medium",
+      "locale": "shared",
+      "signal": [
+        "protagonist / main character / central figure / hero",
+        "the company / the firm / the organization"
+      ],
+      "condition": "Repeat the same noun when it refers to the same thing. Keep variety only when it marks a real change in referent.",
+      "related": [
+        "H4"
+      ]
+    },
+    {
+      "id": "H6",
+      "num": 12,
+      "family": "H",
+      "title": "False ranges",
+      "severity": "medium",
+      "locale": "shared",
+      "signal": [
+        "from X to Y",
+        "from the birth of stars to dark matter"
+      ],
+      "condition": "Flatten the range only when X and Y are not on a meaningful scale. Keep it when it states a real span, sequence, or scope.",
+      "related": []
+    },
+    {
+      "id": "I1",
+      "num": 13,
+      "family": "I",
+      "title": "Em dash overuse",
+      "severity": "low",
+      "locale": "shared",
+      "signal": [
+        "repeated em dashes",
+        "dash used for suspense",
+        "dash hiding clause relation"
+      ],
+      "condition": "Reduce dashes used only for punch. Keep a dash that carries explanation, insertion, or contrast. Do not enforce a fixed count.",
+      "related": [
+        "I2",
+        "I6"
+      ]
+    },
+    {
+      "id": "I2",
+      "num": 14,
+      "family": "I",
+      "title": "Boldface overuse",
+      "severity": "low",
+      "locale": "en-only",
+      "signal": [
+        "**term**",
+        "**phrase**",
+        "bolded parenthetical explanations"
+      ],
+      "condition": "Reduce decoration, keep emphasis needed for scanning. Do not delete the parenthetical or comparison inside the bold span.",
+      "related": [
+        "I1",
+        "I3"
+      ]
+    },
+    {
+      "id": "I3",
+      "num": 15,
+      "family": "I",
+      "title": "Inline-header vertical lists",
+      "severity": "low",
+      "locale": "en-only",
+      "signal": [
+        "- **Label:** sentence",
+        "bold header followed by colon in each bullet"
+      ],
+      "condition": "Convert to prose only when the items restate one paragraph. Preserve distinct items, their order, and their Independence.",
+      "related": [
+        "I2"
+      ]
+    },
+    {
+      "id": "I4",
+      "num": 16,
+      "family": "I",
+      "title": "Title case in headings",
+      "severity": "low",
+      "locale": "en-only",
+      "signal": [
+        "## Every Main Word Capitalized"
+      ],
+      "condition": "Follow the target style guide. Do not change heading level, wording, or anchors; file-mode rules take precedence.",
+      "related": [
+        "I5"
+      ]
+    },
+    {
+      "id": "I5",
+      "num": 17,
+      "family": "I",
+      "title": "Emoji decoration",
+      "severity": "low",
+      "locale": "shared",
+      "signal": [
+        "emoji in headings",
+        "emoji in bullets",
+        "decorative arrows or dividers"
+      ],
+      "condition": "Remove decoration that interferes with reading. Keep emoji that carries meaning or is required by the target format.",
+      "related": [
+        "I4"
+      ]
+    },
+    {
+      "id": "I6",
+      "num": 18,
+      "family": "I",
+      "title": "Curly quotation marks",
+      "severity": "low",
+      "locale": "en-only",
+      "signal": [
+        "curly quotes in English prose",
+        "smart quotes in a straight-quote style guide"
+      ],
+      "condition": "Match the target style guide only. Keep quotes in verbatim passages and protected data. Note: the Chinese rule D3 runs in the opposite direction.",
+      "related": [
+        "I1"
+      ]
+    },
+    {
+      "id": "J1",
+      "num": 19,
+      "family": "J",
+      "title": "Collaborative communication artifacts",
+      "severity": "medium",
+      "locale": "shared",
+      "signal": [
+        "I hope this helps",
+        "Let me know if",
+        "Of course!",
+        "Here is an overview of"
+      ],
+      "condition": "Remove chatbot residue from standalone articles. Keep genuine courtesy in correspondence and replies.",
+      "related": [
+        "J2",
+        "J3"
+      ]
+    },
+    {
+      "id": "J2",
+      "num": 20,
+      "family": "J",
+      "title": "Knowledge-cutoff disclaimers",
+      "severity": "high",
+      "locale": "shared",
+      "signal": [
+        "as of my last training update",
+        "up to my knowledge cutoff",
+        "while specific details are limited"
+      ],
+      "condition": "Remove redundant disclaimers. Keep 'as of <date>' when it bounds the data's validity; do not fill the gap with a guessed fact.",
+      "related": [
+        "J1"
+      ]
+    },
+    {
+      "id": "J3",
+      "num": 21,
+      "family": "J",
+      "title": "Sycophantic tone",
+      "severity": "medium",
+      "locale": "shared",
+      "signal": [
+        "Great question!",
+        "You're absolutely right",
+        "That's an excellent point"
+      ],
+      "condition": "Remove people-pleasing language from article bodies. Keep genuine politeness in email and service replies.",
+      "related": [
+        "J1"
+      ]
+    },
+    {
+      "id": "K1",
+      "num": 22,
+      "family": "K",
+      "title": "Filler phrases",
+      "severity": "low",
+      "locale": "shared",
+      "signal": [
+        "in order to",
+        "due to the fact that",
+        "at this point in time",
+        "has the ability to"
+      ],
+      "condition": "Shorten without changing aspect, negation, modality, or the subject of the sentence.",
+      "related": [
+        "K2"
+      ]
+    },
+    {
+      "id": "K2",
+      "num": 23,
+      "family": "K",
+      "title": "Excessive hedging",
+      "severity": "high",
+      "locale": "shared",
+      "signal": [
+        "could potentially possibly",
+        "might perhaps",
+        "it may possibly be argued"
+      ],
+      "condition": "Compress stacked hedges into one, but keep the author's actual certainty level. Do not turn 'may' into 'will'.",
+      "related": [
+        "K1"
+      ]
+    },
+    {
+      "id": "K3",
+      "num": 24,
+      "family": "K",
+      "title": "Generic positive conclusions",
+      "severity": "medium",
+      "locale": "shared",
+      "signal": [
+        "the future looks bright",
+        "exciting times lie ahead",
+        "a major step in the right direction"
+      ],
+      "condition": "Delete the ending only if it adds no information. Keep real plans, mixed feelings, and the author's position.",
+      "related": [
+        "G1"
+      ]
+    }
+  ]
+}
